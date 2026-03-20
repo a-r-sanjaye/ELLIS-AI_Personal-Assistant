@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellis AI | Neobrutalist ChatGPT</title>
+    <!-- Use root-relative paths since static_url_path is empty string -->
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-theme="light">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-section">
+            <a href="/" class="sidebar-logo">Ellis AI</a>
+        </div>
+
+        <button class="new-chat-btn" id="new-chat">
+            <i data-lucide="plus"></i>
+            NEW CHAT
+        </button>
+
+        <button class="new-chat-btn search-btn-alt" id="search-chat">
+            <i data-lucide="search"></i>
+            SEARCH CHATS
+        </button>
+
+        <div class="history-section">
+            <h3 class="history-heading">Your chats</h3>
+            <div class="history-list" id="history-list">
+                <div class="history-item">
+                    <span>Introduction to Ellis</span>
+                    <i data-lucide="message-square" size="14"></i>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="chat-scroller">
+            <div class="message-column" id="chat-messages">
+                <!-- Welcome Screen -->
+                <div class="welcome-container" id="welcome-screen">
+                    <h1 class="welcome-title">Hi. How can <br>I help you?</h1>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" style="display: none; width: 100%; max-width: 800px; padding: 1rem;">
+                <div class="typing">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <section class="input-area">
+            <div class="input-container" id="drop-zone">
+                <div id="file-previews" style="display: flex; gap: 10px; padding: 5px; flex-wrap: wrap;"></div>
+                <div class="input-row">
+                    <button class="btn-icon" id="upload-btn">
+                        <i data-lucide="paperclip"></i>
+                    </button>
+                    <button class="btn-icon" id="mic-btn">
+                        <i data-lucide="mic"></i>
+                    </button>
+                    <textarea id="user-input" placeholder="Message Ellis AI..." rows="1"></textarea>
+                    <button class="send-btn" id="send-btn">SEND</button>
+                </div>
+                <input type="file" id="file-input" multiple style="display: none;">
+            </div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
